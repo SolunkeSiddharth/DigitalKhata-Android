@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#0f766e">
+
+<meta name="description"
+content="Download Digital Khata for Android. Manage customer purchases, payments and outstanding balances offline.">
+
+<title>Digital Khata | Download for Android</title>
+
+<link rel="icon" href="./logo.png">
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #0f766e;
+    --dark: #115e59;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f8fafc;
+    color: var(--text);
+    line-height: 1.65;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+header {
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+nav {
+    max-width: 1060px;
+    margin: auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.brand {
+    display: flex;
+    gap: 11px;
+    align-items: center;
+    font-size: 21px;
+    font-weight: 750;
+    color: var(--dark);
+}
+
+.brand img {
+    height: 42px;
+    width: 42px;
+    border-radius: 11px;
+}
+
+.web-button {
+    font-weight: 600;
+    border: 1px solid #99f6e4;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.web-button:hover {
+    background: #f0fdfa;
+    text-decoration: none;
+}
+
+main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 0 22px;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 0 48px;
+}
+
+.app-logo {
+    width: 118px;
+    height: 118px;
+    border-radius: 28px;
+    box-shadow: 0 12px 30px #0f766e24;
+}
+
+h1 {
+    color: var(--dark);
+    font-size: clamp(40px, 7vw, 58px);
+    letter-spacing: -1.7px;
+    line-height: 1.15;
+    margin: 22px 0 12px;
+}
+
+.tagline {
+    font-size: 21px;
+    font-weight: 600;
+    margin: 0 0 12px;
+}
+
+.description {
+    max-width: 535px;
+    margin: 0 auto;
+    font-size: 16px;
+    color: var(--muted);
+}
+
+.languages {
+    margin: 22px 0 30px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+    font-size: 19px;
+    padding: 17px 40px;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px #0f766e30;
+    transition: background .2s, transform .2s;
+}
+
+.download:hover {
+    background: var(--dark);
+    transform: translateY(-2px);
+    text-decoration: none;
+}
+
+.download svg {
+    height: 25px;
+    width: 25px;
+}
+
+.version {
+    margin: 14px 0 3px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.requirement {
+    margin: 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 18px 0 28px;
+}
+
+.feature {
+    background: white;
+    padding: 24px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+}
+
+.feature-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    background: #ccfbf1;
+    color: var(--primary);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.feature h3 {
+    margin: 13px 0 6px;
+    font-size: 18px;
+    color: var(--dark);
+}
+
+.feature p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.panel {
+    margin: 22px 0;
+    background: white;
+    border: 1px solid var(--border);
+    padding: 28px;
+    border-radius: 18px;
+}
+
+h2 {
+    margin: 0 0 18px;
+    font-size: 23px;
+    color: var(--dark);
+}
+
+.steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: step;
+}
+
+.steps li {
+    display: flex;
+    gap: 14px;
+    counter-increment: step;
+    margin: 18px 0;
+    align-items: flex-start;
+    color: var(--muted);
+}
+
+.steps li::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #ccfbf1;
+    color: var(--dark);
+    width: 31px;
+    height: 31px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.notice {
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    border-radius: 15px;
+    padding: 22px;
+    color: var(--dark);
+}
+
+.notice p {
+    margin: 7px 0 0;
+}
+
+.details {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+details {
+    margin-top: 20px;
+}
+
+summary {
+    color: var(--primary);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+code {
+    display: block;
+    overflow-wrap: anywhere;
+    background: #f1f5f9;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+footer {
+    margin-top: 48px;
+    padding: 28px 18px;
+    background: white;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 14px;
+}
+
+footer p {
+    margin: 8px 0;
+}
+
+footer a {
+    font-weight: 600;
+}
+
+@media(max-width: 720px) {
+
+    .features {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .hero {
+        padding: 43px 0 30px;
+    }
+
+    main {
+        padding: 0 16px;
+    }
+
+    nav {
+        padding: 14px 16px;
+    }
+
+    .brand {
+        font-size: 18px;
+        gap: 8px;
+    }
+
+    .brand img {
+        height: 36px;
+        width: 36px;
+    }
+
+    .web-button {
+        padding: 8px 11px;
+        font-size: 13px;
+    }
+
+    .app-logo {
+        width: 100px;
+        height: 100px;
+    }
+
+    .download {
+        width: 100%;
+        max-width: 360px;
+    }
+
+    .panel, .feature {
+        padding: 20px;
+    }
+
+    .tagline {
+        font-size: 19px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+
+<div class="brand">
+    <img src="./logo.png" alt="">
+    Digital Khata
+</div>
+
+<a class="web-button"
+href="https://solunkesiddharth.github.io/DigitalKhata/">
+Open Web App &#8599;
+</a>
+
+</nav>
+</header>
+
+<main>
+
+<section class="hero">
+
+<img class="app-logo"
+src="./logo.png"
+alt="Digital Khata">
+
+<h1>Digital Khata</h1>
+
+<p class="tagline">
+Your shop's digital ledger.
+</p>
+
+<p class="description">
+Manage customers, purchases, payments and outstanding
+balances directly from your Android phone.
+</p>
+
+<div class="languages">
+English &nbsp;&bull;&nbsp; हिंदी &nbsp;&bull;&nbsp; मराठी
+</div>
+
+<a class="download" href="https://github.com/SolunkeSiddharth/DigitalKhata-Android/releases/latest/download/DigitalKhata.apk">
+
+<svg viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+aria-hidden="true">
+
+<path d="M12 3v12"/>
+<path d="M7 10l5 5 5-5"/>
+<path d="M4 16v4h16v-4"/>
+
+</svg>
+
+Download APK
+
+</a>
+
+<p class="version">
+Version 1.0.4 &nbsp;&bull;&nbsp; 5.04 MB
+</p>
+
+<p class="requirement">
+Android 7.0 and above
+</p>
+
+</section>
+
+<section class="features">
+
+<div class="feature">
+
+<div class="feature-icon">&#8377;</div>
+
+<h3>Manage Transactions</h3>
+
+<p>
+Record purchases, track repayments and manage
+outstanding customer balances.
+</p>
+
+</div>
+
+<div class="feature">
+
+<div class="feature-icon">&#10003;</div>
+
+<h3>Works Offline</h3>
+
+<p>
+Access and manage your local shop records
+even without an internet connection.
+</p>
+
+</div>
+
+<div class="feature">
+
+<div class="feature-icon">&#8595;</div>
+
+<h3>Reports and Backups</h3>
+
+<p>
+Download PDF statements, export JSON backups
+and send purchase details through WhatsApp.
+</p>
+
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2>How to install</h2>
+
+<ol class="steps">
+
+<li>
+<span>
+Tap the <strong>Download APK</strong> button above.
+</span>
+</li>
+
+<li>
+<span>
+Open <strong>DigitalKhata.apk</strong>
+from your Downloads folder.
+</span>
+</li>
+
+<li>
+<span>
+If prompted, verify the download source and allow
+installation from your browser or file manager.
+</span>
+</li>
+
+<li>
+<span>
+Tap <strong>Install</strong> and open Digital Khata.
+You can disable the installation permission afterward.
+</span>
+</li>
+
+</ol>
+
+</section>
+
+<section class="notice">
+
+<strong>Keep your records safe</strong>
+
+<p>
+Your records are stored locally on your device.
+Keep regular JSON backups and export your records
+before changing phones, clearing application storage
+or uninstalling Digital Khata.
+</p>
+
+</section>
+
+<section class="panel">
+
+<h2>Already using the website?</h2>
+
+<p class="details">
+The website and Android application maintain separate
+local databases. Export your existing JSON backup
+from the website and restore it in the Android app.
+</p>
+
+<p class="details">
+Check your restored records before using the Android
+application as your primary ledger.
+</p>
+
+<a href="https://solunkesiddharth.github.io/DigitalKhata/">
+Open existing web application &#8599;
+</a>
+
+</section>
+
+<section class="panel">
+
+<h2>Future updates</h2>
+
+<p class="details">
+Download the latest version from this page and
+install it over your existing signed release.
+Choose Update when prompted.
+</p>
+
+<p class="details">
+Keep a recent backup before updating.
+Do not uninstall your existing application
+during a routine update.
+</p>
+
+<a href="https://github.com/SolunkeSiddharth/DigitalKhata-Android/releases">
+View release history &#8599;
+</a>
+
+<details>
+
+<summary>Verify this release</summary>
+
+<p class="details">
+SHA-256 checksum for version 1.0.4
+</p>
+
+<code>C0BED122FC1DD4B057A1E9A8EC22DCCA288FC131FCCB6AFF6FD674E3C8302746</code>
+
+</details>
+
+</section>
+
+<section class="panel">
+
+<h2>Privacy and storage</h2>
+
+<p class="details">
+Shop details, customer information and transactions
+are stored in the application's local database.
+</p>
+
+<p class="details">
+Google Drive connection is optional. When Drive backup
+or restoration is used, application records are
+transferred to or from your Google Drive account.
+</p>
+
+<p class="details">
+PDF and JSON downloads are stored separately on
+your device. Protect these files against
+unauthorized access.
+</p>
+
+</section>
+
+</main>
+
+<footer>
+
+<p>
+<a href="https://solunkesiddharth.github.io/DigitalKhata/">
+Web Application
+</a>
+&nbsp;&bull;&nbsp;
+<a href="https://solunkesiddharth.github.io/DigitalKhata/privacy.html">
+Web Privacy Policy
+</a>
+</p>
+
+<p>
+Made by
+<a href="https://www.linkedin.com/in/siddharth-solunke-355008338/"
+target="_blank"
+rel="noopener noreferrer">
+Siddharth Solunke
+</a>
+</p>
+
+<p>&copy; 2026 Digital Khata</p>
+
+</footer>
+
+</body>
+</html>
